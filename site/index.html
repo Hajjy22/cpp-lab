@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <meta name="description" content="Learn modern C++ from the inside out with visual memory experiments, real source code, and debugging challenges.">
+  <title>cpp-lab — learn C++ from the inside out</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="cpp-lab home"><span class="mark">{ }</span> cpp-lab<span class="cursor">_</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#lab">Memory lab</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#build">Run locally</a>
+        <a class="nav-github" href="https://github.com/Hajjy22/cpp-lab">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> OPEN SOURCE · C++20 · V0.1 MEMORY LAB</div>
+        <h1 id="hero-title">Learn C++ from the <em>inside out.</em></h1>
+        <p class="hero-lead">Experiment first. Predict what happens. Trace memory and object lifetime. Then run the real C++ and see where your mental model was wrong.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#lab">Start experimenting</a>
+          <a class="button button-secondary" href="https://github.com/Hajjy22/cpp-lab">View source on GitHub</a>
+        </div>
+        <div class="hero-meta"><span>01 / VISUALIZE</span><span>02 / PREDICT</span><span>03 / BUILD</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-top"><span>memory_walk.cpp</span><span>● ● ●</span></div>
+        <div class="art-code"><span>int</span> value = <strong>7</strong>;<br><span>int*</span> ptr = &amp;value;<br><span>int&amp;</span> alias = value;<br><br><i>// one object, three ways to reach it</i></div>
+        <div class="art-diagram"><div class="art-pill">ptr</div><div class="art-line"></div><div class="art-object"><small>value / alias</small><b>7</b></div></div>
+        <div class="art-foot">ADDRESS <span>→</span> IDENTITY <span>→</span> LIFETIME</div>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="shell">
+        <div class="section-intro"><div><p class="kicker">THE INTERACTIVE LAB</p><h2 id="lab-title">Make the invisible visible.</h2></div><p>Step through a small, accurate model. Every state corresponds to runnable source in the repository.</p></div>
+        <div class="lab-panel">
+          <div class="lab-toolbar">
+            <div class="scenario-tabs" role="tablist" aria-label="Memory experiment">
+              <button type="button" class="scenario-tab" role="tab" id="tab-alias" aria-controls="lab-content" aria-selected="true" data-scenario="alias">Pointers & references</button>
+              <button type="button" class="scenario-tab" role="tab" id="tab-lifetime" aria-controls="lab-content" aria-selected="false" data-scenario="lifetime" tabindex="-1">Object lifetime</button>
+            </div>
+            <span class="lab-badge">INTERACTIVE MODEL</span>
+          </div>
+          <div class="lab-content" id="lab-content" role="tabpanel" aria-labelledby="tab-alias">
+            <div class="lab-side">
+              <div class="panel-heading"><span>01 / SOURCE SNAPSHOT</span><span id="source-file">src/memory_walk.cpp</span></div>
+              <pre class="source-code"><code id="scenario-code"></code></pre>
+              <div class="step-box"><div class="step-label"><span id="step-count">STEP 1 OF 4</span><span id="step-name"></span></div><p id="step-description"></p><div class="step-controls"><button class="button button-small button-ghost" id="reset-step" type="button">Reset</button><button class="button button-small button-primary" id="next-step" type="button">Next step</button></div></div>
+            </div>
+            <div class="visual-side">
+              <div class="panel-heading"><span>02 / MEMORY MODEL</span><span>SYMBOLIC ADDRESSES</span></div>
+              <div class="visual-body" id="memory-visual" aria-live="polite"></div>
+              <p class="model-note">This is a teaching model, not a live memory inspector. Addresses are symbolic; the C++ programs print deterministic observations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section challenge-section" id="challenges" aria-labelledby="challenge-title">
+      <div class="shell">
+        <div class="section-intro"><div><p class="kicker">THINK BEFORE YOU RUN</p><h2 id="challenge-title">Three challenges. One stronger mental model.</h2></div><p>Move from a reference alias to pointer mutation, then diagnose a lifetime bug. Your progress stays in this browser.</p></div>
+        <div class="challenge-grid" id="challenge-list"></div>
+      </div>
+    </section>
+
+    <section class="section build-section" id="build" aria-labelledby="build-title">
+      <div class="shell build-grid">
+        <div><p class="kicker">TAKE IT TO YOUR TERMINAL</p><h2 id="build-title">The real compiler is part of the lesson.</h2><p class="build-copy">The site explains the model. The repository contains the C++20 programs and tests. Change a value, predict the result, build again, and record what surprised you.</p><a class="text-link" href="https://github.com/Hajjy22/cpp-lab#quick-start">Open the quick start on GitHub</a></div>
+        <div class="terminal"><div class="terminal-bar"><span>TERMINAL</span><span>LOCAL C++20</span></div><pre><code>git clone https://github.com/Hajjy22/cpp-lab.git
+cd cpp-lab
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure</code></pre><div class="terminal-foot">Then run <code>build/memory_walk</code> and <code>build/lifetime_trace</code> (add <code>.exe</code> on Windows).</div></div>
+      </div>
+    </section>
+
+    <section class="section contribute-section" aria-labelledby="contribute-title"><div class="shell contribute-inner"><div><p class="kicker">BUILT IN THE OPEN</p><h2 id="contribute-title">Bring an experiment, not a copied tutorial.</h2><p>Contribute a small reproducible question, runnable C++ code, a test, and an explanation of what the result taught you. New learners are welcome.</p></div><a class="button button-secondary" href="https://github.com/Hajjy22/cpp-lab/blob/main/CONTRIBUTING.md">How to contribute</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span><span class="mark">{ }</span> cpp-lab · MIT License</span><span>Experiment first. Understand deeply. Build real systems.</span></div></footer>
+</body>
+</html>
