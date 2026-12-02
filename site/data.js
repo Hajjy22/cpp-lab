@@ -62,6 +62,7 @@ ptr = nullptr;`,
     return &local;
 }
 // The pointer dangles after broken() returns.`,
+    source: 'challenges/dangling_pointer/broken.cpp',
     options: ['Return int by value instead', 'Mark local as const', 'Dereference the pointer immediately after the call'], answer: 0,
     explanation: 'local has automatic storage and is destroyed when broken returns. Returning its value avoids exposing an address to a dead object.'
   }

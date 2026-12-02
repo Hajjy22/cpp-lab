@@ -17,11 +17,15 @@ test('each visual state has a source file and a complete explanation', async () 
   }
 });
 
-test('challenges have valid answers and increasing levels', () => {
+test('challenges have valid answers and increasing levels', async () => {
   assert.deepEqual(challenges.map(challenge => challenge.level), ['01', '02', '03']);
   assert.deepEqual(challenges.map(challenge => challenge.type), ['PREDICT', 'EXECUTE', 'DEBUG']);
   for (const challenge of challenges) {
     assert.ok(challenge.code && challenge.explanation);
+    if (challenge.source) {
+      assert.ok(challenge.source.startsWith('challenges/'));
+      await access(new URL(`../${challenge.source}`, import.meta.url));
+    }
     if (challenge.options) assert.ok(Number.isInteger(challenge.answer) && challenge.answer >= 0 && challenge.answer < challenge.options.length);
     else assert.ok(challenge.output);
   }

@@ -101,6 +101,8 @@ function renderChallenges() {
     const prompt = element('p', '', challenge.prompt);
     const code = element('pre', 'challenge-code');
     code.append(element('code', '', challenge.code));
+    const source = challenge.source ? element('a', 'challenge-source', 'Inspect the broken source on GitHub') : null;
+    if (source) source.href = `https://github.com/Hajjy22/cpp-lab/blob/main/${challenge.source}`;
     const form = element('div', 'challenge-form');
     const feedback = element('div', 'challenge-feedback');
     feedback.hidden = true;
@@ -144,7 +146,9 @@ function renderChallenges() {
       form.append(reveal);
     }
     form.append(feedback);
-    card.append(top, heading, prompt, code, form, status);
+    card.append(top, heading, prompt, code);
+    if (source) card.append(source);
+    card.append(form, status);
     list.append(card);
   });
 }

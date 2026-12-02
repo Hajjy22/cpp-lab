@@ -38,6 +38,8 @@ On Windows, the executables may be in `build/Debug/` or `build/Release/` and hav
 | [`memory_walk.cpp`](src/memory_walk.cpp) | How do a pointer and reference reach one object? | Change the initial value or the order of writes; predict each printed line. |
 | [`lifetime_trace.cpp`](src/lifetime_trace.cpp) | When do nested automatic objects die? | Add another nested scope and predict the construction and destruction order. |
 
+The [dangling pointer debugging challenge](challenges/dangling_pointer/) includes deliberately broken source and a safe, runnable fix. Do not execute the broken version: its dereference has undefined behavior.
+
 Each experiment has a CTest check. The website's content also has a small Node test. GitHub Actions runs both checks on pushes and pull requests.
 
 ## Learning journal
